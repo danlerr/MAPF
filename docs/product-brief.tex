@@ -1,0 +1,181 @@
+% =====================================================================
+%  Product brief — MAPF Lab
+%  Compilare con: pdflatex product-brief.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Dati del progetto: modificare qui
+% ---------------------------------------------------------------------
+\newcommand{\prodotto}{Vitrum}
+\newcommand{\tagline}{La piattaforma per riprodurre, condividere e fare debug\\di algoritmi MAPF}
+\newcommand{\team}{Daniele Antonucci \quad·\quad Leonardo Pastorelli}
+\newcommand{\corso}{Front-End Engineering · a.a.\ 2026/27}
+
+% ---------------------------------------------------------------------
+%  Stile
+% ---------------------------------------------------------------------
+\definecolor{accento}{HTML}{1F4E79}
+\definecolor{grigio}{HTML}{5F6B7A}
+\definecolor{sfondo}{HTML}{F2F5F9}
+
+\titleformat{\section}{\large\bfseries\color{accento}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.15em,topsep=0.3em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{plain}
+
+\newtcolorbox{riquadro}[1]{
+  enhanced, breakable,
+  colback=sfondo, colframe=accento, boxrule=0.6pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, coltitle=white, title={#1}
+}
+
+% =====================================================================
+\begin{document}
+
+% ---------------- Intestazione ----------------
+{\color{grigio}\small \corso\hfill Product brief}
+
+
+\vspace{0.6em}
+{\fontsize{26}{30}\selectfont\bfseries\color{accento} \prodotto}
+
+\vspace{0.3em}
+{\large \tagline\hfill \href{https://github.com/danlerr/MAPF}{GitHub}}
+
+\vspace{0.5em}
+{\color{grigio}\small \team}
+
+\vspace{0.3em}
+{\color{accento}\rule{\linewidth}{0.8pt}}
+
+
+
+% ---------------- Problema ----------------
+
+\section{Il problema}
+Il \emph{Multi-Agent Path Finding} (MAPF) consiste nel pianificare i percorsi di più agenti che si
+muovono contemporaneamente sulla stessa mappa, ciascuno dalla propria posizione di partenza a una
+destinazione assegnata, senza che entrino mai in collisione~\cite{stern2019}. È alla base di
+applicazioni come i magazzini automatizzati, i veicoli autonomi e la robotica.
+
+Un algoritmo MAPF restituisce una soluzione in cui, per ogni agente, è indicata la posizione
+occupata in ogni istante. In questa forma le soluzioni sono difficili da interpretare: da una
+sequenza di coordinate non si vede come si muovono gli agenti, né come i loro percorsi si
+influenzano a vicenda. La letteratura riconosce questo limite, tanto che la \emph{spiegabilità}
+delle soluzioni MAPF è diventata un tema di ricerca a sé~\cite{almagor2020,bogatarkan2020}.
+
+Per chi sviluppa un algoritmo questo limite ha un costo concreto: verificare una soluzione e capire
+dove e perché nasce un errore significa ricostruire i movimenti degli agenti per centinaia di istanti. È un lavoro lento e soggetto a errori, che rallenta lo sviluppo e la sperimentazione di nuovi algoritmi.
+
+% ---------------- Soluzione ----------------
+\section{La soluzione}
+\textbf{\prodotto{} nasce come applicazione web per l'analisi visiva di algoritmi MAPF}: gli utenti
+caricano le soluzioni dei propri solver, ne verificano la validità, ne ripercorrono l'esecuzione passo
+per passo per capire dove e perché qualcosa va storto, e possono condividerle e discuterle con altri.
+
+% ---------------- Funzionalità ----------------
+\section{Funzionalità principali}
+
+\begin{enumerate}
+  \item \textbf{Visualizzazione dell'algoritmo.} È il cuore di \prodotto{}: la soluzione prodotta da
+        un algoritmo diventa un'animazione di agenti sulla mappa, che permette di
+        \begin{itemize}
+          \item ripercorrere l'esecuzione passo per passo, avanti e indietro;
+          \item individuare subito dove e quando due agenti entrano in conflitto;
+          \item seguire un singolo agente e osservare come il suo percorso dipende da quello degli
+                altri.
+        \end{itemize}
+  \item \textbf{Archivio degli esperimenti.} Le soluzioni caricate non vanno perse: restano
+        archiviate insieme alle informazioni sull'esperimento, così da poterle ritrovare e
+        confrontare nel tempo.
+  \item \textbf{Dimensione condivisa.} \prodotto{} non è uno strumento individuale: gli utenti
+        possono esplorare le soluzioni pubblicate da altri e interagire tra loro.
+\end{enumerate}
+
+% ---------------- Differenziazione ----------------
+\section{Cosa lo distingue}
+
+Esistono già strumenti per visualizzare soluzioni MAPF: applicazioni desktop da installare, demo
+legate a un singolo algoritmo, archivi dei risultati migliori. \prodotto{} unisce in un'unica
+applicazione web la verifica, il debug visivo e un archivio condiviso delle soluzioni.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Strumento} & \textbf{Cosa fa} & \textbf{Cosa offre \prodotto{}} \\
+\midrule
+GraphRec, PlanViz &
+Applicazioni desktop per visualizzare e analizzare le soluzioni di un solver &
+Funziona nel browser, senza installazione, e conserva ogni soluzione caricata in un archivio \\
+SMART (demo web) &
+Simula nel browser l'esecuzione di soluzioni già calcolate su robot realistici &
+È pensato per lo sviluppo e sperimentazione dell'algoritmo: verifica la soluzione e mostra se è
+sbagliata e dove\\
+MAPF Tracker &
+Archivio dei migliori risultati noti sul benchmark classico: per ogni istanza mostra la soluzione
+migliore &
+Conserva tutte le soluzioni di un utente, anche intermedie o non valide, su istanze del benchmark o
+personalizzate, per analizzarle e confrontarle tra loro \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+% ---------------- Fuori scope ----------------
+\section{Cosa non fa (per ora)}
+
+\prodotto{} segue uno sviluppo incrementale e si concentra inizialmente sull'analisi delle
+soluzioni del MAPF classico su mappe a griglia. Gli sviluppi futuri sono:
+\begin{itemize}
+\item \textbf{varianti del MAPF}: estensione a varianti come AMAPF, LMAPF, MAPD etc.
+
+  \item \textbf{esecuzione degli algoritmi}: gli utenti scrivono, eseguono e visualizzano
+        l'algoritmo direttamente sulla piattaforma;
+  \item \textbf{altri problemi}: estensione della piattaforma oltre il MAPF.
+\end{itemize}
+\newpage
+\begin{thebibliography}{9}
+\bibitem{stern2019}
+R.~Stern, N.~R.~Sturtevant, A.~Felner, S.~Koenig, H.~Ma, T.~T.~Walker, J.~Li, D.~Atzmon, L.~Cohen,
+T.~K.~S.~Kumar, E.~Boyarski, R.~Barták.
+\emph{Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks}.
+Proceedings of the Symposium on Combinatorial Search (SoCS), 2019. arXiv:1906.08291.
+
+\bibitem{almagor2020}
+S.~Almagor, M.~Lahijanian.
+\emph{Explainable Multi Agent Path Finding}.
+Proceedings of the 19th International Conference on Autonomous Agents and Multiagent Systems
+(AAMAS), 2020.
+
+\bibitem{bogatarkan2020}
+A.~Bogatarkan, E.~Erdem.
+\emph{Explanation Generation for Multi-Modal Multi-Agent Path Finding with Optimal Resource
+Utilization using Answer Set Programming}.
+Theory and Practice of Logic Programming, 2020. arXiv:2008.03573.
+
+\end{thebibliography}
+
+\end{document}
