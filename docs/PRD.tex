@@ -1,0 +1,196 @@
+% =====================================================================
+%  Product Requirements Document — Vitrum
+%  Compilare due volte (indice e riferimenti): pdflatex prd.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}          % utile per disegnare il diagramma delle entità
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=accento,linkcolor=accento,citecolor=accento]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Dati del documento
+% ---------------------------------------------------------------------
+\newcommand{\prodotto}{Vitrum}
+\newcommand{\team}{Daniele Antonucci \quad·\quad Leonardo Pastorelli}
+\newcommand{\corso}{Front-End Engineering · a.a.\ 2026/27}
+\newcommand{\versione}{0.1 (bozza)}
+
+% ---------------------------------------------------------------------
+%  Stile
+% ---------------------------------------------------------------------
+\definecolor{accento}{HTML}{1F4E79}
+\definecolor{grigio}{HTML}{5F6B7A}
+\definecolor{sfondo}{HTML}{F2F5F9}
+\definecolor{dadefinire}{HTML}{B45309}
+
+\titleformat{\section}{\large\bfseries\color{accento}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{accento}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.15em,topsep=0.3em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% Decisione ancora aperta, da usare dentro il testo
+\newcommand{\tbd}[1]{{\color{dadefinire}\textbf{[da definire: #1]}}}
+
+% Priorità MoSCoW
+\newcommand{\must}{\textsc{must}}
+\newcommand{\should}{\textsc{should}}
+\newcommand{\could}{\textsc{could}}
+
+% User story: \us{ID · titolo}{priorità}{testo della storia}{criteri di accettazione (\item ...)}
+\newtcolorbox{storybox}[2]{
+  enhanced, breakable=false,
+  colback=white, colframe=accento!35, boxrule=0.5pt, arc=2pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  before skip=6pt, after skip=6pt,
+  title={\textbf{#1}\hfill #2}, coltitle=accento, colbacktitle=sfondo,
+  fonttitle=\small
+}
+\newcommand{\us}[4]{%
+  \begin{storybox}{#1}{#2}
+    #3
+
+    \vspace{0.2em}
+    {\small\textbf{Criteri di accettazione}}
+    \begin{itemize}[leftmargin=1.2em,itemsep=0.05em,topsep=0.1em]\small
+      #4
+    \end{itemize}
+  \end{storybox}}
+
+% Mockup: \mockup{file dentro la cartella mockup/}{didascalia}
+\newcommand{\mockup}[2]{%
+  \begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{mockup/#1}
+    \caption{#2}
+  \end{figure}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------- Intestazione ----------------
+{\color{grigio}\small \corso\hfill Product Requirements Document}
+
+\vspace{0.6em}
+{\fontsize{26}{30}\selectfont\bfseries\color{accento} \prodotto}
+
+\vspace{0.3em}
+{\large Product Requirements Document}
+
+\vspace{0.5em}
+{\color{grigio}\small \team}
+
+\vspace{0.3em}
+{\color{accento}\rule{\linewidth}{0.8pt}}
+
+\begin{center}
+\small
+\begin{tabularx}{0.9\linewidth}{@{}>{\bfseries}l X@{}}
+Versione            & \versione \\
+Data                & \today \\
+Stato               & Bozza \\
+Documenti collegati & Product brief di \prodotto{} \\
+\end{tabularx}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\newpage
+\section{Contesto e problema}
+
+Il \emph{Multi-Agent Path Finding} (MAPF) consiste nel pianificare i percorsi di più agenti che si
+muovono contemporaneamente sulla stessa mappa, dalle posizioni di partenza a destinazioni assegnate,
+senza che entrino mai in collisione. Gli algoritmi MAPF restituiscono le soluzioni come sequenze di
+posizioni nel tempo, difficili da interpretare: per chi sviluppa un algoritmo, verificare una
+soluzione e capire dove e perché nasce un errore è un lavoro lento e poco affidabile.
+\prodotto{} risponde a questo problema con un'applicazione web per l'analisi visiva delle soluzioni,
+in cui le soluzioni si verificano, si ripercorrono passo per passo e si conservano in un archivio
+condiviso.
+
+Il problema e il posizionamento del prodotto sono descritti nel \emph{product brief}; questo
+documento ne definisce i requisiti.
+
+% =====================================================================
+\section{Obiettivi e non-obiettivi}
+
+\subsection*{Obiettivi}
+
+
+\subsection*{Non-obiettivi}
+
+% =====================================================================
+\section{Utenti}
+
+\begin{tcolorbox}[colback=sfondo,colframe=sfondo,arc=2pt,left=8pt,right=8pt]
+persona1
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=sfondo,colframe=sfondo,arc=2pt,left=8pt,right=8pt]
+persona2 
+\end{tcolorbox}
+
+% =====================================================================
+\section{Requisiti funzionali}
+
+I requisiti funzionali sono espressi come \textbf{user stories}, nella forma
+\emph{``Come \textless ruolo\textgreater, voglio \textless azione\textgreater{} per
+\textless beneficio\textgreater''}. Ogni storia ha un identificativo, una priorità secondo il metodo
+MoSCoW e dei criteri di accettazione verificabili.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\must   & Indispensabile: fa parte dell'MVP e dei casi d'uso fondamentali. \\
+\should & Importante, ma il prodotto funziona anche senza. \\
+\could  & Desiderabile, se il tempo lo consente. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Requisiti non funzionali}
+
+% =====================================================================
+\section{Modello dei dati}
+
+% =====================================================================
+\section{Flussi principali e interfacce}
+
+\subsection{Flussi}
+
+\subsection{Mockup}
+
+\section{Cronologia delle modifiche}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Versione} & \textbf{Data} & \textbf{Modifiche} \\
+\midrule
+0.1 & \today & Prima bozza: struttura del documento, contesto. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
